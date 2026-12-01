@@ -1,26 +1,403 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Brand palette
+   Midnight Navy #00105B · Periwinkle Indigo #6061B6
+   Soft Lavender #C9B5E0 · Warm Cream #FCF9EC
+--------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  /* Primary — Deep Midnight Navy */
+  --color-primary-50: #eef0f9;
+  --color-primary-100: #dee2f4;
+  --color-primary-200: #c2c8ea;
+  --color-primary-300: #9ca5da;
+  --color-primary-400: #7481c6;
+  --color-primary-500: #5362ae;
+  --color-primary-600: #3a4a94;
+  --color-primary-700: #26377a;
+  --color-primary-800: #15256a;
+  --color-primary-900: #00105b;
+  --color-primary-950: #000a3c;
+
+  /* Secondary — Periwinkle Indigo */
+  --color-secondary-50: #f3f3fa;
+  --color-secondary-100: #e8e8f7;
+  --color-secondary-200: #d3d3ef;
+  --color-secondary-300: #b4b3e3;
+  --color-secondary-400: #8f8ed2;
+  --color-secondary-500: #7675c5;
+  --color-secondary-600: #6061b6;
+  --color-secondary-700: #4d4d9e;
+  --color-secondary-800: #3e3d80;
+  --color-secondary-900: #2e2d61;
+  --color-secondary-950: #1d1c3e;
+
+  /* Accent — Soft Lavender */
+  --color-accent-50: #fbf7fd;
+  --color-accent-100: #f5eefb;
+  --color-accent-200: #ede1f7;
+  --color-accent-300: #c9b5e0;
+  --color-accent-400: #b49bd4;
+  --color-accent-500: #9f80c7;
+  --color-accent-600: #8a64b6;
+  --color-accent-700: #715098;
+  --color-accent-800: #5a3f79;
+  --color-accent-900: #402d59;
+  --color-accent-950: #281b38;
+
+  /* Neutral — cream and navy tinted */
+  --color-neutral-50: #fcf9ec;
+  --color-neutral-100: #f6f2e4;
+  --color-neutral-200: #ede8d8;
+  --color-neutral-300: #dcd5c4;
+  --color-neutral-400: #bfb8a9;
+  --color-neutral-500: #9c9587;
+  --color-neutral-600: #7b7568;
+  --color-neutral-700: #5c574d;
+  --color-neutral-800: #403c35;
+  --color-neutral-900: #26241f;
+  --color-neutral-950: #131210;
+
+  /* Semantic fields, remapped onto the new palette so existing
+     utility names (bg-ground, text-ink, bg-brand-wash, …) resolve. */
+  --color-ground: #fcf9ec;
+  --color-paper: #f6f2e4;
+  --color-surface: #fffdf4;
+  --color-surface-sunk: #ede8d8;
+
+  --color-ink: #00105b;
+  --color-ink-soft: #35325a;
+  --color-ink-mute: #625e7a;
+
+  --color-line: #ded8c9;
+  --color-line-strong: #c2bacb;
+
+  --color-brand: #6061b6;
+  --color-brand-deep: #00105b;
+  --color-brand-ink: #000a3c;
+  --color-brand-wash: #efeafa;
+  --color-brand-wash-deep: #d8d3ec;
+
+  --color-forest: #00105b;
+  --color-forest-deep: #00105b;
+  --color-forest-light: #22328f;
+  --color-mint: #c9b5e0;
+
+  --color-gem: #c9b5e0;
+  --color-gem-ink: #00105b;
+  --color-gem-wash: #f3eafb;
+
+  --color-danger: #7a2b4e;
+  --color-danger-wash: #f7e3e9;
+  --color-warn: #715098;
+  --color-warn-wash: #f5eefb;
+  --color-ok: #3a4a94;
+  --color-ok-wash: #e8e8f7;
 }
 
+/* Semantic tokens ---------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --background: #fcf9ec;
+  --foreground: #00105b;
+
+  --card: #fffdf4;
+  --card-foreground: #00105b;
+
+  --primary: #00105b;
+  --primary-foreground: #fcf9ec;
+
+  --secondary: #6061b6;
+  --secondary-foreground: #fcf9ec;
+
+  --muted: #f6f2e4;
+  --muted-foreground: #625e7a;
+
+  --accent: #c9b5e0;
+  --accent-foreground: #00105b;
+
+  --border: #ded8c9;
+  --input: #ded8c9;
+  --ring: #6061b6;
+
+  --success: #3a4a94;
+  --success-foreground: #fcf9ec;
+  --warning: #715098;
+  --warning-foreground: #fcf9ec;
+  --destructive: #7a2b4e;
+  --destructive-foreground: #fcf9ec;
+
+  /* Brand gradients */
+  --gradient-primary: linear-gradient(135deg, #00105b 0%, #6061b6 100%);
+  --gradient-soft: linear-gradient(135deg, #6061b6 0%, #c9b5e0 100%);
+  --gradient-surface: linear-gradient(180deg, #fcf9ec 0%, #f4effa 100%);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #000a3c;
+  --foreground: #fcf9ec;
+
+  --card: #00105b;
+  --card-foreground: #fcf9ec;
+
+  --primary: #c9b5e0;
+  --primary-foreground: #00105b;
+
+  --secondary: #8f8ed2;
+  --secondary-foreground: #000a3c;
+
+  --muted: #0b1663;
+  --muted-foreground: #c9c4de;
+
+  --accent: #6061b6;
+  --accent-foreground: #fcf9ec;
+
+  --border: #24317a;
+  --input: #24317a;
+  --ring: #c9b5e0;
+
+  --success: #b4b3e3;
+  --success-foreground: #000a3c;
+  --warning: #c9b5e0;
+  --warning-foreground: #000a3c;
+  --destructive: #e6a6bd;
+  --destructive-foreground: #000a3c;
+
+  --gradient-primary: linear-gradient(135deg, #000a3c 0%, #6061b6 100%);
+  --gradient-soft: linear-gradient(135deg, #6061b6 0%, #c9b5e0 100%);
+  --gradient-surface: linear-gradient(180deg, #000a3c 0%, #1a1145 100%);
+}
+
+/* Tailwind utility bridge: bg-background, text-foreground, border-border, … */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    background-image: var(--gradient-surface);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--primary-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@utility panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Peranakan floor-tile field: diamond lattice with a centre dot. */
+@utility tile-field {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(201, 181, 224, 0.22) 0 1.3px, transparent 1.3px),
+    linear-gradient(
+      45deg,
+      transparent 47.5%,
+      rgba(201, 181, 224, 0.11) 47.5% 52.5%,
+      transparent 52.5%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 47.5%,
+      rgba(201, 181, 224, 0.11) 47.5% 52.5%,
+      transparent 52.5%
+    );
+  background-size: 26px 26px;
+}
+
+@utility tile-field-ink {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 16, 91, 0.16) 0 1.4px, transparent 1.4px),
+    linear-gradient(
+      45deg,
+      transparent 47%,
+      rgba(0, 16, 91, 0.08) 47% 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 47%,
+      rgba(0, 16, 91, 0.08) 47% 53%,
+      transparent 53%
+    );
+  background-size: 30px 30px;
+}
+
+/* Road lane marking: the itinerary spine and section dividers. */
+@utility lane {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-line-strong) 0 7px,
+    transparent 7px 16px
+  );
+  background-size: 2px 16px;
+  background-repeat: repeat-y;
+}
+
+@utility skel {
+  background-color: var(--color-surface-sunk);
+  border-radius: 5px;
+  animation: skel-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes spine-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes route-trace {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Staggered entrance: set --d per item. */
+@utility reveal {
+  animation: rise-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@utility rise {
+  animation: rise-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
