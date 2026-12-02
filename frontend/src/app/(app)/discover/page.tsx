@@ -37,7 +37,7 @@ import { PageBody, PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/form";
 import { PillGroup } from "@/components/ui/tabs";
-import { EmptyState, ErrorNotice } from "@/components/ui/feedback";
+import { Callout, EmptyState, ErrorNotice } from "@/components/ui/feedback";
 import { POICard, POICardSkeleton } from "@/components/poi/POICard";
 import { POIDetailModal } from "@/components/poi/POIDetailModal";
 import { DealCard, DealCardSkeleton } from "@/components/deal/DealCard";
@@ -72,7 +72,7 @@ const dealTypeOptions: { value: DealFilter; label: string }[] = [
 
 const sourceTabs: { id: Source; label: string; Icon: typeof Compass }[] = [
   { id: "PLACES", label: "Places", Icon: Compass },
-  { id: "DEALS", label: "Stays & transport", Icon: Ticket },
+  { id: "DEALS", label: "Flights & stays", Icon: Ticket },
 ];
 
 export default function DiscoverPage() {
@@ -116,12 +116,19 @@ export default function DiscoverPage() {
       budgetApi.getDeals(
         {
           destination,
-          trip_id: repo?.itinerary_id,
           budget_cap: repo?.total_budget_cap,
+          depart_at: repo?.start_date,
+          return_at: repo?.end_date,
         },
         signal,
       ),
-    [destination, repo?.itinerary_id, repo?.total_budget_cap, source],
+    [
+      destination,
+      repo?.total_budget_cap,
+      repo?.start_date,
+      repo?.end_date,
+      source,
+    ],
     { enabled: source === "DEALS" },
   );
 
@@ -146,6 +153,11 @@ export default function DiscoverPage() {
     const all = deals.data?.items ?? [];
     return dealType === "ALL" ? all : all.filter((deal) => deal.deal_type === dealType);
   }, [deals.data, dealType]);
+
+  // Travelpayouts reports why an offer type is absent (no hotel inventory since
+  // Hotellook closed), so the feed's own explanation is shown verbatim.
+  const dealNotices = useMemo(() => deals.data?.notices ?? [], [deals.data]);
+  const staysNotice = dealNotices.find((notice) => notice.deal_type === "Accommodation");
 
   const applyFilters = (overrides: Partial<DiscoverParams> = {}) => {
     setApplied({
@@ -291,7 +303,7 @@ export default function DiscoverPage() {
     <PageBody>
       <PageHeader
         title="Discover"
-        description="Places come from the vector index — heritage, food, nature and landmarks ranked for diversity. Stays and transport come from Travelpayouts, priced for the same destination."
+        description="Places come from the vector index — heritage, food, nature and landmarks ranked for diversity. Flight prices for the same destination come from Travelpayouts."
         meta={
           <>
             <span className="flex items-center gap-1.5">
@@ -524,7 +536,7 @@ export default function DiscoverPage() {
             </div>
 
             <p className="mt-2.5 text-[12.5px] leading-relaxed text-ink-mute">
-              Prices and availability come from Travelpayouts for {destinationLabel(destination)}.
+              Flight prices come from Travelpayouts (Aviasales) for {destinationLabel(destination)}.
               Booking finishes on the provider’s site
               {repo ? `, inside the ${money(repo.total_budget_cap)} cap of ${repo.title}.` : "."}
             </p>
@@ -649,8 +661,13 @@ export default function DiscoverPage() {
           />
         ) : offers.length === 0 ? (
           <EmptyState
-            title="No offers returned"
-            description="Travelpayouts has no stays or transport for this destination. Try another destination, or clear the offer filter."
+            title={dealType === "Accommodation" ? "No stays from this source" : "No flights returned"}
+            description={
+              dealType === "Accommodation"
+                ? staysNotice?.message ??
+                  "Travelpayouts has no hotel inventory, so stays cannot be listed here."
+                : "Travelpayouts found no flights for this destination in the requested month. Try another destination or departure date."
+            }
             icon={<Ticket className="size-[18px]" aria-hidden />}
             action={
               <Button variant="secondary" size="sm" onClick={deals.refetch}>
@@ -673,6 +690,24 @@ export default function DiscoverPage() {
           </div>
         )}
       </div>
+
+      {source === "DEALS" && dealNotices.length > 0 && (
+        <div className="mt-3 flex flex-col gap-2">
+          {dealNotices.map((notice) => (
+            <Callout
+              key={notice.deal_type}
+              tone="info"
+              title={
+                notice.deal_type === "Accommodation"
+                  ? "No stay inventory from Travelpayouts"
+                  : "Outside the plan’s cap"
+              }
+            >
+              {notice.message}
+            </Callout>
+          ))}
+        </div>
+      )}
 
       <POIDetailModal
         poiId={detailId}

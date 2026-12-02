@@ -225,6 +225,19 @@ export interface Deal {
   booking_url?: string;
 }
 
+export interface DealNotice {
+  deal_type: Deal["deal_type"];
+  message: string;
+}
+
+/** `GET /api/budget/deals` — Travelpayouts offers plus what is missing and why. */
+export interface DealsResponse {
+  items: Deal[];
+  source?: string;
+  currency?: string;
+  notices?: DealNotice[];
+}
+
 export interface PrecautionReport {
   destination_id: string;
   destination_name: string;

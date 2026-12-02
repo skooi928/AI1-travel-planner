@@ -2,7 +2,7 @@ import { api } from "./client";
 import type {
   BudgetConstraints,
   BudgetSummary,
-  Deal,
+  DealsResponse,
   Expense,
   ExpensePayload,
 } from "@/types/travel";
@@ -28,22 +28,28 @@ export const budgetApi = {
   },
 
   /**
-   * GET /api/budget/deals?trip_id=…&destination=…&budget_cap=…
+   * GET /api/budget/deals?destination=…&budget_cap=…&depart_at=…&return_at=…
    *
-   * Stays and transport offers are sourced through Travelpayouts; the FastAPI
-   * layer holds the partner token and returns booking links, so the browser
-   * never sees it. `trip_id` and `budget_cap` are optional so the same feed can
-   * back a destination-only browse on Discover.
+   * Flight offers are sourced from Travelpayouts through FastAPI, which holds the
+   * partner token and returns Aviasales booking links, so the browser never sees
+   * it. The API also reports why an offer type is missing (Travelpayouts no
+   * longer serves hotel inventory), so the notices are passed through as-is.
    */
   getDeals(
-    params: { destination: string; trip_id?: string; budget_cap?: number },
+    params: {
+      destination: string;
+      budget_cap?: number;
+      depart_at?: string;
+      return_at?: string;
+    },
     signal?: AbortSignal,
-  ): Promise<{ items: Deal[] }> {
-    return api.get<{ items: Deal[] }>("/api/budget/deals", {
+  ): Promise<DealsResponse> {
+    return api.get<DealsResponse>("/api/budget/deals", {
       query: {
-        trip_id: params.trip_id,
         destination: params.destination,
         budget_cap: params.budget_cap,
+        depart_at: params.depart_at,
+        return_at: params.return_at,
       },
       signal,
     });

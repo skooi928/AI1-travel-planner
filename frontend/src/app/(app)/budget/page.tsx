@@ -73,13 +73,14 @@ function BudgetTools() {
     (signal) =>
       budgetApi.getDeals(
         {
-          trip_id: tripId,
           destination: trip?.destination_id ?? "",
           budget_cap: trip?.total_budget_cap ?? 0,
+          depart_at: trip?.start_date,
+          return_at: trip?.end_date,
         },
         signal,
       ),
-    [tripId, trip?.destination_id, trip?.total_budget_cap],
+    [tripId, trip?.destination_id, trip?.total_budget_cap, trip?.start_date, trip?.end_date],
     { enabled: Boolean(tripId && trip) },
   );
 

@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </p>
             <p className="mt-1.5 max-w-[52ch] text-[12.5px] leading-relaxed text-accent-300/80">
               All-in-one planner for Malaysia · constraint-solved itineraries in ringgit ·
-              frontend build, backend not connected
+              flight prices via Travelpayouts
             </p>
           </div>
           <p className="num flex items-center gap-1.5 text-[12px] text-accent-300/80">

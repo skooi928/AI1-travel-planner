@@ -4,7 +4,7 @@ This is a development-only shortcut for previewing authenticated UI without the 
 
 ## Enable it
 
-In the repository root, add this line to `.env.local`:
+In `frontend/`, add this line to `.env.local`:
 
 ```env
 NEXT_PUBLIC_DEMO_AUTH=true
