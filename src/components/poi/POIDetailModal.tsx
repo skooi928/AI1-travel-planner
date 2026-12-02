@@ -41,7 +41,7 @@ export function POIDetailModal({
       size="lg"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11.5px] text-ink-mute">
+          <p className="text-[12.5px] text-ink-mute">
             Record fetched from <span className="num">GET /api/destinations/pois/{poiId ?? "…"}</span>
           </p>
           <div className="flex items-center gap-2">
@@ -97,7 +97,7 @@ export function POIDetailModal({
             </div>
           </div>
 
-          <p className="text-[13.5px] leading-relaxed text-ink-soft">{poi.description}</p>
+          <p className="text-[14.5px] leading-relaxed text-ink-soft">{poi.description}</p>
 
           <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[10px] border border-line bg-line sm:grid-cols-2">
             {[
@@ -135,10 +135,10 @@ export function POIDetailModal({
               <div key={label} className="flex items-start gap-2.5 bg-surface px-3 py-2.5">
                 <Icon className="mt-0.5 size-3.5 shrink-0 text-ink-mute" aria-hidden />
                 <div className="min-w-0">
-                  <dt className="text-[10.5px] font-medium uppercase tracking-[0.05em] text-ink-mute">
+                  <dt className="text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-mute">
                     {label}
                   </dt>
-                  <dd className="num mt-0.5 text-[12.5px] font-medium text-ink">{value}</dd>
+                  <dd className="num mt-0.5 text-[13.5px] font-medium text-ink">{value}</dd>
                 </div>
               </div>
             ))}
@@ -146,7 +146,7 @@ export function POIDetailModal({
 
           {poi.metadata_tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11.5px] text-ink-mute">Tags</span>
+              <span className="mr-1 text-[12.5px] text-ink-mute">Tags</span>
               {poi.metadata_tags.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
               ))}
@@ -154,7 +154,7 @@ export function POIDetailModal({
           )}
 
           {poi.is_hidden_gem && (
-            <div className="flex items-start gap-2 rounded-[10px] border border-gem/30 bg-gem-wash px-3 py-2.5 text-[12px] leading-relaxed text-gem-ink">
+            <div className="flex items-start gap-2 rounded-[10px] border border-gem/30 bg-gem-wash px-3 py-2.5 text-[13px] leading-relaxed text-gem-ink">
               <Gem className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               <p>
                 Flagged as a hidden gem: fewer than average reviews for its rating, so it stays

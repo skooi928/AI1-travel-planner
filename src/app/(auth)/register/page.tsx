@@ -52,7 +52,7 @@ export default function RegisterPage() {
       <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-ink">
         Create your account
       </h1>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
+      <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-soft">
         Set a budget ceiling once — every itinerary after that is planned against it.
       </p>
 
@@ -109,7 +109,7 @@ export default function RegisterPage() {
 
       <GoogleButton label="Sign up with Gmail" />
 
-      <p className="mt-6 text-center text-[12.5px] text-ink-soft">
+      <p className="mt-6 text-center text-[13.5px] text-ink-soft">
         Already have an account?{" "}
         <Link
           href="/login"
@@ -119,7 +119,7 @@ export default function RegisterPage() {
         </Link>
       </p>
 
-      <p className="num mt-8 border-t border-line pt-4 text-center text-[11px] leading-relaxed text-ink-mute">
+      <p className="num mt-8 border-t border-line pt-4 text-center text-[12px] leading-relaxed text-ink-mute">
         POST /api/auth/register · needs the FastAPI backend running
       </p>
     </div>

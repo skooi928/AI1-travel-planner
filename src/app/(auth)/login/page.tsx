@@ -42,14 +42,14 @@ export default function LoginPage() {
       <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-ink">
         Sign in to AI1 Travel Planner
       </h1>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
+      <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-soft">
         Your saved plans, bookmarks and budget history stay with your account.
       </p>
 
       {DEMO_AUTH_ENABLED && (
         <p
           role="status"
-          className="mt-4 rounded-[8px] border border-brand-deep/20 bg-brand-wash px-3 py-2.5 text-[12.5px] leading-relaxed text-brand-ink"
+          className="mt-4 rounded-[8px] border border-brand-deep/20 bg-brand-wash px-3 py-2.5 text-[13.5px] leading-relaxed text-brand-ink"
         >
           Local demo sign-in is enabled. Enter any email and password; credentials are not checked
           or sent. Registration, Google sign-in, and API-backed data still need the backend.
@@ -96,7 +96,7 @@ export default function LoginPage() {
         </>
       )}
 
-      <p className="mt-6 text-center text-[12.5px] text-ink-soft">
+      <p className="mt-6 text-center text-[13.5px] text-ink-soft">
         New to AI1?{" "}
         <Link
           href="/register"
@@ -106,7 +106,7 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      <p className="num mt-8 border-t border-line pt-4 text-center text-[11px] leading-relaxed text-ink-mute">
+      <p className="num mt-8 border-t border-line pt-4 text-center text-[12px] leading-relaxed text-ink-mute">
         {DEMO_AUTH_ENABLED
           ? "Local demo session · no backend authentication"
           : "POST /api/auth/login · needs the FastAPI backend running"}

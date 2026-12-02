@@ -73,7 +73,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <h1 className="display text-[46px] uppercase leading-[0.96] tracking-[-0.005em] text-white xl:text-[58px]">
             Every stop has to earn its place.
           </h1>
-          <p className="mt-4 max-w-[36ch] text-[13.5px] leading-relaxed text-accent-300">
+          <p className="mt-4 max-w-[36ch] text-[14.5px] leading-relaxed text-accent-300">
             AI1 plans against the constraints you actually have: a hard budget in ringgit, the
             hours a place is open, the time between stops, and the weather that week.
           </p>
@@ -83,7 +83,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               "Hidden gems ranked above the tourist trail",
               "A cited reason for every scheduled stop",
             ].map((line) => (
-              <li key={line} className="flex items-start gap-2.5 text-[12.5px] leading-snug text-accent-200">
+              <li key={line} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-accent-200">
                 <span aria-hidden className="mt-[6px] size-1.5 shrink-0 rounded-full bg-gem" />
                 {line}
               </li>
@@ -91,7 +91,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </ul>
         </div>
 
-                  <p className="num relative text-[11px] text-secondary-300">
+                  <p className="num relative text-[12px] text-secondary-300">
             Frontend preview · backend at NEXT_PUBLIC_API_BASE_URL
           </p>
       </aside>

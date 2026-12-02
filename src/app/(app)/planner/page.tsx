@@ -24,6 +24,7 @@ import { userApi } from "@/services/api/userApi";
 import { toApiError, type ApiError } from "@/services/api/client";
 import type { TravelPace } from "@/types/travel";
 import { PageBody, PageHeader } from "@/components/layout/page-header";
+import { ItineraryRepoMenu } from "@/components/layout/ItineraryWorkspaceMenu";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { Field, Input, Select, Switch } from "@/components/ui/form";
 import { SolverBadge } from "@/components/ui/badge";
@@ -113,9 +114,12 @@ function PlannerInner() {
         title="Itinerary workspace"
         description="Describe the trip in a sentence. AI1 parses it, retrieves candidates, then solves the day-by-day schedule against your caps."
         actions={
-          <Link href="/discover" className={buttonStyles("secondary", "md")}>
-            Browse places
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <ItineraryRepoMenu />
+            <Link href="/discover" className={buttonStyles("secondary", "md")}>
+              Browse places
+            </Link>
+          </div>
         }
       />
 
@@ -131,7 +135,7 @@ function PlannerInner() {
               onChange={(event) => setPrompt(event.target.value)}
               rows={3}
               placeholder="3-day Penang heritage & halal food trip under RM 800 — quiet cafés, not the tourist trail"
-              className="block w-full resize-none bg-transparent px-4 py-4 text-[14px] leading-relaxed text-ink outline-none"
+              className="block w-full resize-none bg-transparent px-4 py-4 text-[15px] leading-relaxed text-ink outline-none"
             />
             <div className="grid gap-3 border-t border-line px-4 py-3.5 sm:grid-cols-2">
               <Field label="Destination" htmlFor="planner-destination">
@@ -191,7 +195,7 @@ function PlannerInner() {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-paper/50 px-4 py-3">
-              <p className="num text-[11px] text-ink-mute">POST /api/itinerary/generate</p>
+              <p className="num text-[12px] text-ink-mute">POST /api/itinerary/generate</p>
               <Button
                 size="md"
                 loading={generating}
@@ -234,7 +238,7 @@ function PlannerInner() {
               >
                 <p>{conflict.message}</p>
                 {conflict.violated_constraints.length > 0 && (
-                  <p className="num mt-1 text-[11px]">
+                  <p className="num mt-1 text-[12px]">
                     unmet: {conflict.violated_constraints.join(", ")}
                   </p>
                 )}
@@ -244,12 +248,12 @@ function PlannerInner() {
 
           <section className="mt-7" aria-labelledby="plans-heading">
             <div className="flex items-end justify-between gap-3">
-              <h2 id="plans-heading" className="text-[14.5px] font-semibold tracking-[-0.015em] text-ink">
+              <h2 id="plans-heading" className="text-[15.5px] font-semibold tracking-[-0.015em] text-ink">
                 Existing plans
               </h2>
               <Link
                 href="/saved"
-                className="text-[11.5px] font-medium text-brand-deep underline decoration-brand-deep/25 underline-offset-2 hover:decoration-brand-deep"
+                className="text-[12.5px] font-medium text-brand-deep underline decoration-brand-deep/25 underline-offset-2 hover:decoration-brand-deep"
               >
                 View all
               </Link>
@@ -300,10 +304,10 @@ function PlannerInner() {
                           <RouteIcon className="size-3.5" aria-hidden />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] font-medium text-ink">
+                          <span className="block truncate text-[14px] font-medium text-ink">
                             {itinerary.title}
                           </span>
-                          <span className="num mt-0.5 block text-[11px] text-ink-mute">
+                          <span className="num mt-0.5 block text-[12px] text-ink-mute">
                             {dateRange(itinerary.start_date, itinerary.end_date)} ·{" "}
                             {money(itinerary.total_estimated_cost)}
                           </span>
@@ -322,7 +326,7 @@ function PlannerInner() {
         <aside className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[74px]">
           <InteractiveRouteMap stops={[]} caption="No route loaded" />
           <div className="card p-4">
-            <h2 className="flex items-center gap-1.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ink">
+            <h2 className="flex items-center gap-1.5 text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
               <ListChecks className="size-4 text-brand-deep" aria-hidden />
               What the solver enforces
             </h2>
@@ -331,8 +335,8 @@ function PlannerInner() {
                 <li key={rule.label} className="flex gap-2.5">
                   <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-brand" />
                   <div>
-                    <p className="text-[12.5px] font-medium leading-snug text-ink">{rule.label}</p>
-                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-mute">{rule.detail}</p>
+                    <p className="text-[13.5px] font-medium leading-snug text-ink">{rule.label}</p>
+                    <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-mute">{rule.detail}</p>
                   </div>
                 </li>
               ))}
@@ -340,21 +344,21 @@ function PlannerInner() {
             <div className="mt-3 border-t border-line pt-3">
               <Link
                 href="/budget"
-                className="flex items-center justify-between gap-2 text-[12px] font-medium text-brand-deep hover:underline"
+                className="flex items-center justify-between gap-2 text-[13px] font-medium text-brand-deep hover:underline"
               >
                 Set category caps
                 <ArrowRight className="size-3.5" aria-hidden />
               </Link>
               <Link
                 href="/safety"
-                className="mt-2 flex items-center justify-between gap-2 text-[12px] font-medium text-brand-deep hover:underline"
+                className="mt-2 flex items-center justify-between gap-2 text-[13px] font-medium text-brand-deep hover:underline"
               >
                 Check destination warnings
                 <ArrowRight className="size-3.5" aria-hidden />
               </Link>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-line px-3.5 py-2.5 text-[11px] text-ink-mute">
+          <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-line px-3.5 py-2.5 text-[12px] text-ink-mute">
             <span className="flex items-center gap-1.5">
               <MapPin className="size-3.5" aria-hidden /> {destinationLabel(destination)}
             </span>

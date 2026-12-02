@@ -39,8 +39,8 @@ export function GenerateProgress({ running }: { running: boolean }) {
       aria-live="polite"
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[12.5px] font-semibold text-ink">Building your itinerary</p>
-        <p className="num text-[11.5px] text-ink-mute">
+        <p className="text-[13.5px] font-semibold text-ink">Building your itinerary</p>
+        <p className="num text-[12.5px] text-ink-mute">
           step {Math.min(stage + 1, stages.length)} / {stages.length}
         </p>
       </div>
@@ -65,7 +65,7 @@ export function GenerateProgress({ running }: { running: boolean }) {
             <li key={item.label} className="flex items-start gap-2.5">
               <span
                 className={cn(
-                  "mt-[2px] flex size-4 shrink-0 items-center justify-center rounded-full border text-[9px]",
+                  "mt-[2px] flex size-4 shrink-0 items-center justify-center rounded-full border text-[10px]",
                   complete && "border-brand-deep bg-brand-deep text-white",
                   active && "border-gem bg-gem-wash text-gem-ink",
                   !complete && !active && "border-line-strong text-ink-mute",
@@ -76,15 +76,15 @@ export function GenerateProgress({ running }: { running: boolean }) {
               <div className="min-w-0">
                 <p
                   className={cn(
-                    "text-[12.5px] leading-snug",
+                    "text-[13.5px] leading-snug",
                     active ? "font-semibold text-ink" : complete ? "text-ink-soft" : "text-ink-mute",
                   )}
                 >
                   {item.label}
-                  {active && <span className="ml-1.5 text-[11px] font-normal text-ink-mute">running…</span>}
+                  {active && <span className="ml-1.5 text-[12px] font-normal text-ink-mute">running…</span>}
                 </p>
                 {active && (
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-ink-mute">{item.detail}</p>
+                  <p className="mt-0.5 text-[12.5px] leading-snug text-ink-mute">{item.detail}</p>
                 )}
               </div>
             </li>

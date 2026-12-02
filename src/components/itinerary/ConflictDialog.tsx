@@ -49,7 +49,7 @@ export function ConflictDialog({
       size="lg"
       footer={
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11.5px] text-ink-mute">POST /api/itinerary/&hellip;/reschedule</p>
+          <p className="text-[12.5px] text-ink-mute">POST /api/itinerary/&hellip;/reschedule</p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={onClose}>
               Keep current plan
@@ -77,17 +77,17 @@ export function ConflictDialog({
     >
       <div className="flex flex-col gap-4">
         <div className="rounded-[12px] border border-danger/25 bg-danger-wash px-4 py-3">
-          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-danger">
+          <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-danger">
             <CircleAlert className="size-4" aria-hidden />
             Solver status: CONFLICT
           </p>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-danger/90">{conflict.message}</p>
+          <p className="mt-1 text-[13.5px] leading-relaxed text-danger/90">{conflict.message}</p>
           {conflict.violated_constraints.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {conflict.violated_constraints.map((constraint) => (
                 <span
                   key={constraint}
-                  className="num rounded-[5px] border border-danger/25 bg-surface/70 px-1.5 py-0.5 text-[10.5px] font-medium text-danger"
+                  className="num rounded-[5px] border border-danger/25 bg-surface/70 px-1.5 py-0.5 text-[11.5px] font-medium text-danger"
                 >
                   {constraint}
                 </span>
@@ -95,7 +95,7 @@ export function ConflictDialog({
             </div>
           )}
           {conflict.suggestion && (
-            <p className="mt-2 border-t border-danger/20 pt-2 text-[11.5px] text-danger/90">
+            <p className="mt-2 border-t border-danger/20 pt-2 text-[12.5px] text-danger/90">
               {conflict.suggestion}
             </p>
           )}
@@ -108,7 +108,7 @@ export function ConflictDialog({
             hint={itinerary ? `was ${money(itinerary.total_budget_cap)}` : undefined}
           >
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-ink-mute">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-ink-mute">
                 RM
               </span>
               <Input
@@ -146,7 +146,7 @@ export function ConflictDialog({
 
         {itinerary && itinerary.items.length > 0 && (
           <div>
-            <p className="text-[12.5px] font-medium text-ink-soft">
+            <p className="text-[13.5px] font-medium text-ink-soft">
               Drop stops to free up time or budget
             </p>
             <ul className="mt-2 max-h-52 overflow-y-auto rounded-[10px] border border-line">
@@ -161,11 +161,11 @@ export function ConflictDialog({
                     )}
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[12.5px] text-ink">
+                      <p className="truncate text-[13.5px] text-ink">
                         <span className="num mr-1.5 text-ink-mute">D{item.day_number}·{index + 1}</span>
                         {item.poi.name}
                       </p>
-                      <p className="num text-[10.5px] text-ink-mute">{money(item.projected_cost)}</p>
+                      <p className="num text-[11.5px] text-ink-mute">{money(item.projected_cost)}</p>
                     </div>
                     <Button
                       size="sm"

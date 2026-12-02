@@ -154,10 +154,10 @@ export default function ProfilePage() {
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <form onSubmit={save} className="panel overflow-hidden">
             <div className="border-b border-line px-4 py-3.5">
-              <h2 className="text-[14px] font-semibold tracking-[-0.015em] text-ink">
+              <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-ink">
                 Travel preferences
               </h2>
-              <p className="mt-0.5 text-[11.5px] text-ink-mute">
+              <p className="mt-0.5 text-[12.5px] text-ink-mute">
                 Used to filter F&amp;B candidates and to set the default ceiling.
               </p>
             </div>
@@ -184,7 +184,7 @@ export default function ProfilePage() {
 
               <Field label="Default trip budget" htmlFor="profile-budget" hint="MYR">
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-ink-mute">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-ink-mute">
                     RM
                   </span>
                   <Input
@@ -250,7 +250,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex items-center justify-between gap-3 border-t border-line bg-paper/50 px-4 py-3">
-              <p className="num text-[10.5px] text-ink-mute">PUT /api/users/preferences</p>
+              <p className="num text-[11.5px] text-ink-mute">PUT /api/users/preferences</p>
               <Button type="submit" loading={saving}>
                 Save preferences
               </Button>
@@ -259,8 +259,8 @@ export default function ProfilePage() {
 
           <aside className="flex flex-col gap-3">
             <div className="card px-4 py-3.5">
-              <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-ink">Account</h2>
-              <dl className="mt-2.5 flex flex-col gap-2 text-[12px]">
+              <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">Account</h2>
+              <dl className="mt-2.5 flex flex-col gap-2 text-[13px]">
                 {[
                   ["Name", profile.full_name],
                   ["Email", profile.email],
@@ -276,14 +276,14 @@ export default function ProfilePage() {
             </div>
 
             <div className="card px-4 py-3.5">
-              <h2 className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[-0.01em] text-ink">
+              <h2 className="flex items-center gap-1.5 text-[14px] font-semibold tracking-[-0.01em] text-ink">
                 <PlugZap className="size-3.5 text-ink-mute" aria-hidden />
                 Backend
               </h2>
-              <p className="num mt-1.5 break-all text-[11.5px] leading-relaxed text-ink-soft">
+              <p className="num mt-1.5 break-all text-[12.5px] leading-relaxed text-ink-soft">
                 {API_BASE_URL}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-mute">
+              <p className="mt-1 text-[12px] leading-relaxed text-ink-mute">
                 Change it with <span className="num">NEXT_PUBLIC_API_BASE_URL</span>. No mock data is
                 seeded in this build.
               </p>

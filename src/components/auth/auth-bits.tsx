@@ -41,7 +41,7 @@ export function PasswordInput({
       <input
         {...props}
         type={visible ? "text" : "password"}
-        className={`h-10 w-full rounded-[10px] border border-line-strong bg-surface pl-3 pr-10 text-[13.5px] text-ink transition-colors placeholder:text-ink-mute hover:border-ink-mute/60 focus:border-brand ${className ?? ""}`}
+        className={`h-10 w-full rounded-[10px] border border-line-strong bg-surface pl-3 pr-10 text-[14.5px] text-ink transition-colors placeholder:text-ink-mute hover:border-ink-mute/60 focus:border-brand ${className ?? ""}`}
       />
       <button
         type="button"
@@ -59,7 +59,7 @@ export function OrDivider() {
   return (
     <div className="flex items-center gap-3">
       <span className="h-px flex-1 bg-line" />
-      <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-ink-mute">or</span>
+      <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-ink-mute">or</span>
       <span className="h-px flex-1 bg-line" />
     </div>
   );

@@ -130,17 +130,17 @@ export default function SavedPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={poi.image_url} alt="" className="size-full object-cover" />
                     ) : (
-                      <span className="flex size-full items-center justify-center text-[11px] font-semibold text-brand-ink/50">
+                      <span className="flex size-full items-center justify-center text-[12px] font-semibold text-brand-ink/50">
                         {poi.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <p className="truncate text-[13.5px] font-medium text-ink">{poi.name}</p>
+                      <p className="truncate text-[14.5px] font-medium text-ink">{poi.name}</p>
                       {poi.is_hidden_gem && <HiddenGemBadge />}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-mute">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-mute">
                       <CategoryTag category={poi.category} />
                       <span className="flex items-center gap-1">
                         <Star className="size-3 fill-gem text-gem" aria-hidden />
@@ -202,20 +202,20 @@ export default function SavedPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-[13.5px] font-medium text-ink">{itinerary.title}</p>
+                        <p className="truncate text-[14.5px] font-medium text-ink">{itinerary.title}</p>
                         <SolverBadge status={itinerary.solver_status} />
                       </div>
-                      <p className="num mt-1 text-[11.5px] text-ink-mute">
+                      <p className="num mt-1 text-[12.5px] text-ink-mute">
                         {itinerary.destination_name} ·{" "}
                         {dateRange(itinerary.start_date, itinerary.end_date)} ·{" "}
                         {itinerary.items.length} stops
                       </p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="num text-[13px] font-semibold text-ink">
+                      <p className="num text-[14px] font-semibold text-ink">
                         {money(itinerary.total_estimated_cost)}
                       </p>
-                      <p className="num text-[10.5px] text-ink-mute">
+                      <p className="num text-[11.5px] text-ink-mute">
                         of {money(itinerary.total_budget_cap)}
                       </p>
                     </div>
@@ -228,7 +228,7 @@ export default function SavedPage() {
         </div>
       )}
 
-      <p className="num mt-6 border-t border-line pt-3 text-[10.5px] text-ink-mute">
+      <p className="num mt-6 border-t border-line pt-3 text-[11.5px] text-ink-mute">
         GET /api/users/bookmarks · GET /api/itineraries/history
       </p>
 

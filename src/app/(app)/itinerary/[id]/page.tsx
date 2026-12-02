@@ -43,10 +43,10 @@ function BudgetBar({ spent, cap }: { spent: number; cap: number }) {
   return (
     <div className="min-w-0">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[10.5px] font-medium uppercase tracking-[0.06em] text-ink-mute">
+        <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-ink-mute">
           Projected cost
         </p>
-        <p className="num text-[11.5px] text-ink-mute">
+        <p className="num text-[12.5px] text-ink-mute">
           {money(spent)} <span className="text-line-strong">/</span> {money(cap)}
         </p>
       </div>
@@ -61,7 +61,7 @@ function BudgetBar({ spent, cap }: { spent: number; cap: number }) {
       </div>
       <p
         className={cn(
-          "num mt-1 text-[10.5px]",
+          "num mt-1 text-[11.5px]",
           over ? "font-medium text-danger" : tight ? "font-medium text-warn" : "text-ink-mute",
         )}
       >
@@ -240,7 +240,7 @@ export default function ItineraryPage() {
         <div className="mx-auto max-w-[34rem] pt-4 sm:pt-10">
           <Link
             href="/planner"
-            className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-ink-mute transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink-mute transition-colors hover:text-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             Workspace
@@ -248,7 +248,7 @@ export default function ItineraryPage() {
           <h1 className="mt-3 text-[22px] font-semibold leading-tight tracking-[-0.025em] text-ink">
             This itinerary isn&apos;t available
           </h1>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
+          <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-soft">
             The link may be stale, the plan may have been removed, or the planner API is offline.
             Nothing is cached in the browser, so there is no older copy to fall back to.
           </p>
@@ -267,7 +267,7 @@ export default function ItineraryPage() {
               Safety centre
             </Link>
           </div>
-          <p className="num mt-5 border-t border-line pt-3 text-[10.5px] text-ink-mute">
+          <p className="num mt-5 border-t border-line pt-3 text-[11.5px] text-ink-mute">
             GET /api/itineraries/{id}
           </p>
         </div>
@@ -282,7 +282,7 @@ export default function ItineraryPage() {
           <div className="min-w-0">
             <Link
               href="/planner"
-              className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-ink-mute transition-colors hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-ink-mute transition-colors hover:text-ink"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               Workspace
@@ -290,7 +290,7 @@ export default function ItineraryPage() {
             <h1 className="mt-1.5 text-[22px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[25px]">
               {itinerary.title}
             </h1>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-ink-soft">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-ink-soft">
               <span className="flex items-center gap-1.5">
                 <RouteIcon className="size-3.5 text-ink-mute" aria-hidden />
                 {itinerary.destination_name}
@@ -302,7 +302,7 @@ export default function ItineraryPage() {
               <SolverBadge status={itinerary.solver_status} />
               <span
                 className={cn(
-                  "flex items-center gap-1.5 text-[11.5px]",
+                  "flex items-center gap-1.5 text-[12.5px]",
                   collaboration.isConnected ? "text-ok" : "text-ink-mute",
                 )}
               >
@@ -353,11 +353,11 @@ export default function ItineraryPage() {
               { label: "Day transport", value: `${dayTransit} min`, Icon: Banknote },
             ].map(({ label, value, Icon }) => (
               <div key={label}>
-                <dt className="flex items-center gap-1 text-[10.5px] uppercase tracking-[0.05em] text-ink-mute">
+                <dt className="flex items-center gap-1 text-[11.5px] uppercase tracking-[0.05em] text-ink-mute">
                   <Icon className="size-3" aria-hidden />
                   {label}
                 </dt>
-                <dd className="num mt-0.5 text-[13px] font-semibold text-ink">{value}</dd>
+                <dd className="num mt-0.5 text-[14px] font-semibold text-ink">{value}</dd>
               </div>
             ))}
           </dl>
@@ -414,7 +414,7 @@ export default function ItineraryPage() {
             />
 
             <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[12px] text-ink-mute">
+              <p className="text-[13px] text-ink-mute">
                 <span className="num font-medium text-ink">{dayItems.length}</span> stops ·{" "}
                 <span className="num">{money(dayCost)}</span> projected
                 {dayGems > 0 && (
@@ -424,7 +424,7 @@ export default function ItineraryPage() {
                   </>
                 )}
               </p>
-              <p className="text-[11px] text-ink-mute">Drag to reorder, or use the arrows</p>
+              <p className="text-[12px] text-ink-mute">Drag to reorder, or use the arrows</p>
             </div>
 
             <div className="mt-3">
@@ -441,12 +441,12 @@ export default function ItineraryPage() {
             </div>
 
             <div className="mt-5 flex items-center justify-between gap-3 rounded-[12px] border border-line bg-surface px-3.5 py-3">
-              <p className="text-[12px] text-ink-mute">
+              <p className="text-[13px] text-ink-mute">
                 Every stop carries a rationale and its sources.
               </p>
               <Link
                 href="/budget"
-                className="flex items-center gap-1 text-[12px] font-medium text-brand-deep hover:underline"
+                className="flex items-center gap-1 text-[13px] font-medium text-brand-deep hover:underline"
               >
                 Track spend
                 <ArrowRight className="size-3.5" aria-hidden />
@@ -464,10 +464,10 @@ export default function ItineraryPage() {
             />
 
             <div className="card px-4 py-3.5">
-              <h2 className="text-[12.5px] font-semibold tracking-[-0.01em] text-ink">
+              <h2 className="text-[13.5px] font-semibold tracking-[-0.01em] text-ink">
                 Day {activeDay} at a glance
               </h2>
-              <dl className="mt-2 flex flex-col gap-1.5 text-[12px]">
+              <dl className="mt-2 flex flex-col gap-1.5 text-[13px]">
                 {[
                   ["Projected spend", money(dayCost)],
                   ["Time in transit", `${dayTransit} min`],
@@ -493,14 +493,14 @@ export default function ItineraryPage() {
             </div>
 
             {weatherFlags.length > 0 && (
-              <p className="flex items-start gap-2 rounded-[12px] border border-warn/25 bg-warn-wash px-3 py-2.5 text-[11.5px] leading-relaxed text-warn">
+              <p className="flex items-start gap-2 rounded-[12px] border border-warn/25 bg-warn-wash px-3 py-2.5 text-[12.5px] leading-relaxed text-warn">
                 <TriangleAlert className="mt-[1px] size-3.5 shrink-0 text-warn" aria-hidden />
                 Tropical rain is likely during this window. Keep one indoor alternative per
                 outdoor stop.
               </p>
             )}
 
-            <p className="num px-1 text-[10.5px] leading-relaxed text-ink-mute">
+            <p className="num px-1 text-[11.5px] leading-relaxed text-ink-mute">
               GET /api/itineraries/{itinerary.itinerary_id} · share token{" "}
               {itinerary.share_token ?? "not issued"}
             </p>

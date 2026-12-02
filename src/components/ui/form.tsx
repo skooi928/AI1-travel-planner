@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const controlClass =
-  "w-full rounded-[10px] border bg-surface text-[13.5px] text-ink transition-colors duration-150 " +
+  "w-full rounded-[10px] border bg-surface text-[14.5px] text-ink transition-colors duration-150 " +
   "placeholder:text-ink-mute hover:border-ink-mute/60 focus:border-brand " +
   "disabled:cursor-not-allowed disabled:bg-surface-sunk disabled:text-ink-mute";
 
@@ -31,16 +31,16 @@ export function Field({
       <div className="flex items-baseline justify-between gap-3">
         <label
           htmlFor={htmlFor}
-          className="text-[12.5px] font-medium leading-none text-ink-soft"
+          className="text-[13.5px] font-medium leading-none text-ink-soft"
         >
           {label}
           {optional && <span className="ml-1.5 font-normal text-ink-mute">optional</span>}
         </label>
-        {hint && <span className="text-[11.5px] leading-none text-ink-mute">{hint}</span>}
+        {hint && <span className="text-[12.5px] leading-none text-ink-mute">{hint}</span>}
       </div>
       {children}
       {error && (
-        <p role="alert" className="text-[11.5px] leading-snug text-danger">
+        <p role="alert" className="text-[12.5px] leading-snug text-danger">
           {error}
         </p>
       )}
@@ -120,11 +120,11 @@ export function Checkbox({
         {...props}
       />
       <div className="flex flex-col gap-0.5">
-        <label htmlFor={props.id ?? id} className="cursor-pointer text-[13px] leading-snug text-ink">
+        <label htmlFor={props.id ?? id} className="cursor-pointer text-[14px] leading-snug text-ink">
           {label}
         </label>
         {description && (
-          <p className="text-[12px] leading-snug text-ink-mute">{description}</p>
+          <p className="text-[13px] leading-snug text-ink-mute">{description}</p>
         )}
       </div>
     </div>
@@ -147,8 +147,8 @@ export function Switch({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-col gap-0.5">
-        <span className="text-[13px] leading-snug text-ink">{label}</span>
-        {description && <p className="text-[12px] leading-snug text-ink-mute">{description}</p>}
+        <span className="text-[14px] leading-snug text-ink">{label}</span>
+        {description && <p className="text-[13px] leading-snug text-ink-mute">{description}</p>}
       </div>
       <button
         type="button"
@@ -200,10 +200,10 @@ export function RangeField({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-[12.5px] font-medium text-ink-soft">
+        <label htmlFor={id} className="text-[13.5px] font-medium text-ink-soft">
           {label}
         </label>
-        <span className="num rounded-[6px] border border-line bg-paper px-2 py-0.5 text-[12px] font-semibold text-ink">
+        <span className="num rounded-[6px] border border-line bg-paper px-2 py-0.5 text-[13px] font-semibold text-ink">
           {value}
           {suffix}
         </span>
@@ -220,7 +220,7 @@ export function RangeField({
         className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line-strong accent-[var(--color-brand-deep)]"
       />
       {hint && (
-        <p id={`${id}-hint`} className="text-[11.5px] text-ink-mute">
+        <p id={`${id}-hint`} className="text-[12.5px] text-ink-mute">
           {hint}
         </p>
       )}

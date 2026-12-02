@@ -37,7 +37,7 @@ export function WhyThisPlace({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-[7px] px-1.5 py-1 text-[11.5px] font-medium transition-colors",
+          "inline-flex items-center gap-1.5 rounded-[7px] px-1.5 py-1 text-[12.5px] font-medium transition-colors",
           open ? "bg-brand-wash text-brand-ink" : "text-brand-deep hover:bg-brand-wash",
         )}
       >
@@ -54,17 +54,17 @@ export function WhyThisPlace({
           className="mt-2 rounded-[10px] border border-brand-wash-deep bg-brand-wash/50 px-3 py-2.5"
           style={{ animation: "rise-in 180ms cubic-bezier(0.16,1,0.3,1) both" }}
         >
-          <p className="text-[12.5px] leading-relaxed text-brand-ink">{explanation}</p>
+          <p className="text-[13.5px] leading-relaxed text-brand-ink">{explanation}</p>
           {citations.length > 0 && (
             <div className="mt-2.5 border-t border-brand-wash-deep pt-2">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-brand-deep/70">
+              <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-brand-deep/70">
                 Sources
               </p>
               <ol className="mt-1.5 flex flex-col gap-1">
                 {citations.map((citation, index) => {
                   const href = citationHref(citation);
                   return (
-                    <li key={`${citation}-${index}`} className="flex items-start gap-1.5 text-[11.5px] leading-snug">
+                    <li key={`${citation}-${index}`} className="flex items-start gap-1.5 text-[12.5px] leading-snug">
                       <span className="num mt-[1px] shrink-0 text-brand-deep/60">{index + 1}.</span>
                       {href ? (
                         <a

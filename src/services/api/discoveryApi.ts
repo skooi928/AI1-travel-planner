@@ -8,7 +8,9 @@ import type {
 } from "@/types/travel";
 
 /**
- * Destination discovery — RAG retrieval + MMR diversity ranking.
+ * Place discovery — vector embedding retrieval + MMR diversity ranking.
+ * Attractions and food only: stays and transport are not embedded here, they
+ * come from Travelpayouts through `budgetApi.getDeals`.
  * TODO: Connect to FastAPI endpoint. The candidate pool, diversity scores and
  * metadata all come from the backend; nothing is seeded on the client.
  */

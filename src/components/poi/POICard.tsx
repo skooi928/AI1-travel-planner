@@ -32,7 +32,7 @@ function DiversityMeter({ score }: { score: number }) {
   const filled = Math.max(1, Math.round(score * 3));
   return (
     <span
-      className="flex items-center gap-1.5 text-[11px] text-ink-mute"
+      className="flex items-center gap-1.5 text-[12px] text-ink-mute"
       title={`MMR diversity score ${score.toFixed(2)} — higher means the result set spans more distinct experiences`}
     >
       <span aria-hidden className="flex items-end gap-[2px]">
@@ -116,20 +116,20 @@ export function POICard({
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+          <h3 className="text-[15.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
             <button type="button" onClick={() => onOpen(poi)} className="text-left hover:underline hover:decoration-line-strong hover:underline-offset-2">
               {poi.name}
             </button>
           </h3>
-          <span className="flex shrink-0 items-center gap-1 pt-[2px] text-[12px] text-ink-soft">
+          <span className="flex shrink-0 items-center gap-1 pt-[2px] text-[13px] text-ink-soft">
             <Star className="size-3.5 fill-gem text-gem" aria-hidden />
             <span className="num font-semibold text-ink">{poi.rating.toFixed(1)}</span>
           </span>
         </div>
 
-        <p className="line-clamp-2 text-[12.5px] leading-relaxed text-ink-soft">{poi.description}</p>
+        <p className="line-clamp-2 text-[13.5px] leading-relaxed text-ink-soft">{poi.description}</p>
 
-        <dl className="mt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11.5px] text-ink-soft">
+        <dl className="mt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12.5px] text-ink-soft">
           <div className="flex items-center gap-1.5">
             <Wallet className="size-3.5 text-ink-mute" aria-hidden />
             <dt className="sr-only">Estimated cost</dt>
@@ -145,7 +145,7 @@ export function POICard({
         <div className="flex items-center justify-between gap-2 pt-0.5">
           <div className="flex min-w-0 flex-wrap gap-1">
             {poi.metadata_tags.slice(0, 2).map((tag) => (
-              <span key={tag} className="rounded-[5px] bg-paper px-1.5 py-0.5 text-[10.5px] text-ink-mute">
+              <span key={tag} className="rounded-[5px] bg-paper px-1.5 py-0.5 text-[11.5px] text-ink-mute">
                 {tag}
               </span>
             ))}
@@ -200,7 +200,7 @@ export function POICard({
             <button
               type="button"
               onClick={() => onOpen(poi)}
-              className="ml-1 rounded-[7px] px-2 py-1 text-[12px] font-medium text-brand-deep transition-colors hover:bg-brand-wash"
+              className="ml-1 rounded-[7px] px-2 py-1 text-[13px] font-medium text-brand-deep transition-colors hover:bg-brand-wash"
             >
               Details
             </button>

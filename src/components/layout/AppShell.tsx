@@ -21,7 +21,7 @@ import { API_BASE_URL } from "@/services/api/client";
 import { buttonStyles } from "@/components/ui/button";
 
 const primaryNav = [
-  { href: "/", label: "Plan", icon: Sparkles },
+  { href: "/", label: "Home", icon: Sparkles },
   { href: "/discover", label: "Discover", icon: Compass },
   { href: "/planner", label: "Itinerary", icon: Route },
   { href: "/budget", label: "Budget", icon: Wallet },
@@ -38,6 +38,8 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+
+
 function Wordmark() {
   return (
     <Link
@@ -50,7 +52,7 @@ function Wordmark() {
       </span>
       <span className="flex items-baseline gap-1.5">
         <span className="display text-[25px] uppercase leading-none text-ink">AI1</span>
-        <span className="inline whitespace-nowrap rounded-[3px] border border-line-strong px-1 py-[2px] text-[9px] font-semibold uppercase leading-none tracking-[0.12em] text-ink-soft md:hidden lg:inline">
+        <span className="inline whitespace-nowrap rounded-[3px] border border-line-strong px-1 py-[2px] text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-ink-soft md:hidden lg:inline">
           Travel Planner
         </span>
       </span>
@@ -82,7 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-[30px] items-center rounded-[5px] px-2.5 text-[13px] font-medium transition-colors duration-150",
+                    "flex h-[30px] items-center rounded-[5px] px-2.5 text-[14px] font-medium transition-colors duration-150",
                     active
                       ? "bg-brand-deep text-white"
                       : "text-ink-soft hover:bg-brand-wash hover:text-brand-ink",
@@ -105,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex h-8 items-center gap-1.5 rounded-[5px] px-2 text-[12.5px] font-medium transition-colors duration-150",
+                      "flex h-8 items-center gap-1.5 rounded-[5px] px-2 text-[13.5px] font-medium transition-colors duration-150",
                       active
                         ? "bg-brand-wash text-brand-ink"
                         : "text-ink-soft hover:bg-brand-wash/60 hover:text-ink",
@@ -127,10 +129,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 href="/profile"
                 className="hidden items-center gap-2 rounded-[5px] border border-line-strong py-1 pl-1 pr-2.5 transition-colors hover:border-forest/40 md:flex"
               >
-                <span className="num flex size-6 items-center justify-center rounded-[3px] bg-brand-deep text-[10px] font-semibold text-mint">
+                <span className="num flex size-6 items-center justify-center rounded-[3px] bg-brand-deep text-[11px] font-semibold text-mint">
                   {initials(profile.full_name)}
                 </span>
-                <span className="max-w-[7.5rem] truncate text-[12.5px] font-medium text-ink">
+                <span className="max-w-[7.5rem] truncate text-[13.5px] font-medium text-ink">
                   {profile.full_name}
                 </span>
               </Link>
@@ -165,7 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2.5 text-[14px] font-medium",
+                      "flex items-center gap-2.5 rounded-[6px] px-2.5 py-2.5 text-[15px] font-medium",
                       active ? "bg-brand-deep text-white" : "text-ink-soft",
                     )}
                   >
@@ -180,7 +182,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 Sign in
               </Link>
             )}
-            <p className="num mt-3 border-t border-line pt-3 text-[11px] text-ink-mute">
+            <p className="num mt-3 border-t border-line pt-3 text-[12px] text-ink-mute">
               API · {API_BASE_URL.replace(/^https?:\/\//, "")}
             </p>
           </div>
@@ -195,12 +197,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             <p className="display text-[22px] uppercase leading-none tracking-[0.04em] text-mint">
               AI1 Travel Planner
             </p>
-            <p className="mt-1.5 max-w-[52ch] text-[11.5px] leading-relaxed text-accent-300/80">
+            <p className="mt-1.5 max-w-[52ch] text-[12.5px] leading-relaxed text-accent-300/80">
               All-in-one planner for Malaysia · constraint-solved itineraries in ringgit ·
               frontend build, backend not connected
             </p>
           </div>
-          <p className="num flex items-center gap-1.5 text-[11px] text-accent-300/80">
+          <p className="num flex items-center gap-1.5 text-[12px] text-accent-300/80">
             <span aria-hidden className="size-1.5 rounded-full bg-gem" />
             API {API_BASE_URL.replace(/^https?:\/\//, "")}
           </p>

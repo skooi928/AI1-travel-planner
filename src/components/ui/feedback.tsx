@@ -90,10 +90,10 @@ export function EmptyState({
       <div className="mb-3 flex size-10 items-center justify-center rounded-[11px] border border-line bg-surface text-ink-mute">
         {icon ?? <Inbox className="size-[18px]" aria-hidden />}
       </div>
-      <h3 className="text-[14px] font-semibold text-ink">{title}</h3>
-      <p className="mt-1 max-w-sm text-[13px] leading-relaxed text-ink-soft">{description}</p>
+      <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
+      <p className="mt-1 max-w-sm text-[14px] leading-relaxed text-ink-soft">{description}</p>
       {action && <div className="mt-4">{action}</div>}
-      {footer && <div className="mt-4 w-full border-t border-line pt-3 text-[11.5px] text-ink-mute">{footer}</div>}
+      {footer && <div className="mt-4 w-full border-t border-line pt-3 text-[12.5px] text-ink-mute">{footer}</div>}
     </div>
   );
 }
@@ -125,7 +125,7 @@ export function ErrorNotice({
       role="alert"
       className={cn(
         "rounded-[12px] border border-danger/25 bg-danger-wash/70 px-4 py-3",
-        compact ? "text-[12.5px]" : "text-[13px]",
+        compact ? "text-[13.5px]" : "text-[14px]",
         className,
       )}
     >
@@ -143,7 +143,7 @@ export function ErrorNotice({
             {error.reason}
           </p>
           {error.status > 0 && (
-            <p className="num mt-1 text-[11px] text-danger/70">
+            <p className="num mt-1 text-[12px] text-danger/70">
               HTTP {error.status} · {error.url}
             </p>
           )}
@@ -188,7 +188,7 @@ export function Callout({
 }) {
   const { wrap, icon, Icon } = calloutTones[tone];
   return (
-    <div className={cn("rounded-[12px] border px-4 py-3 text-[12.5px] leading-relaxed", wrap, className)}>
+    <div className={cn("rounded-[12px] border px-4 py-3 text-[13.5px] leading-relaxed", wrap, className)}>
       <div className="flex items-start gap-2.5">
         <Icon className={cn("mt-[1px] size-4 shrink-0", icon)} aria-hidden />
         <div className="min-w-0 flex-1">

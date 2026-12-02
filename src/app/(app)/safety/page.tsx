@@ -119,7 +119,7 @@ export default function SafetyPage() {
         title="Safety & precaution centre"
         description="Historical hazard briefings for the destination, live advisories for the trip, and a deliberate acknowledgement before you lock a plan."
         actions={
-          <label className="flex items-center gap-2 text-[12px] text-ink-mute">
+          <label className="flex items-center gap-2 text-[13px] text-ink-mute">
             Destination
             <Select
               aria-label="Destination for precaution report"
@@ -144,17 +144,17 @@ export default function SafetyPage() {
         <section className="panel overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3.5">
             <div>
-              <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-ink">
+              <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-ink">
                 Pre-trip precaution report
               </h2>
-              <p className="mt-0.5 text-[11.5px] text-ink-mute">
+              <p className="mt-0.5 text-[12.5px] text-ink-mute">
                 {destinationLabel(destination)} · compiled from historical advisories
               </p>
             </div>
             {report.data && (
               <div className="flex items-center gap-2">
                 <SeverityBadge severity={report.data.risk_level} />
-                <span className="num text-[11px] text-ink-mute">
+                <span className="num text-[12px] text-ink-mute">
                   {shortDate(report.data.last_updated)}
                 </span>
               </div>
@@ -180,7 +180,7 @@ export default function SafetyPage() {
               />
             ) : (
               <>
-                <p className="max-w-[68ch] text-[13px] leading-relaxed text-ink-soft">
+                <p className="max-w-[68ch] text-[14px] leading-relaxed text-ink-soft">
                   {report.data?.summary}
                 </p>
 
@@ -190,16 +190,16 @@ export default function SafetyPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge tone="neutral">{hazard.category}</Badge>
                         {hazard.historical_frequency && (
-                          <span className="num flex items-center gap-1 text-[11px] text-ink-mute">
+                          <span className="num flex items-center gap-1 text-[12px] text-ink-mute">
                             <CalendarClock className="size-3" aria-hidden />
                             {hazard.historical_frequency}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-ink">
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
                         {hazard.description}
                       </p>
-                      <p className="mt-1.5 rounded-[8px] border border-brand-wash-deep bg-brand-wash/60 px-2.5 py-1.5 text-[11.5px] leading-relaxed text-brand-ink">
+                      <p className="mt-1.5 rounded-[8px] border border-brand-wash-deep bg-brand-wash/60 px-2.5 py-1.5 text-[12.5px] leading-relaxed text-brand-ink">
                         <span className="font-semibold">Precaution · </span>
                         {hazard.precaution}
                       </p>
@@ -208,7 +208,7 @@ export default function SafetyPage() {
                           href={hazard.source_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-brand-deep underline decoration-brand-deep/30 underline-offset-2 hover:decoration-brand-deep"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[12px] text-brand-deep underline decoration-brand-deep/30 underline-offset-2 hover:decoration-brand-deep"
                         >
                           Source
                           <ExternalLink className="size-3" aria-hidden />
@@ -226,11 +226,11 @@ export default function SafetyPage() {
                     description="Recorded with the trip before you finalise it. Weather conditions can still change."
                   />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
-                    <p className="num text-[10.5px] text-ink-mute">
+                    <p className="num text-[11.5px] text-ink-mute">
                       GET /api/safety/precaution-report/{destination}
                     </p>
                     {acknowledged ? (
-                      <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-ok">
+                      <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-ok">
                         <CheckCircle2 className="size-3.5" aria-hidden />
                         Acknowledged for this session
                       </span>
@@ -255,16 +255,16 @@ export default function SafetyPage() {
           <div className="panel overflow-hidden">
             <div className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3.5">
               <div>
-                <h2 className="text-[14px] font-semibold tracking-[-0.015em] text-ink">
+                <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-ink">
                   Live advisories
                 </h2>
-                <p className="mt-0.5 text-[11.5px] text-ink-mute">Scoped to one trip</p>
+                <p className="mt-0.5 text-[12.5px] text-ink-mute">Scoped to one trip</p>
               </div>
               <Select
                 aria-label="Trip for advisories"
                 value={tripId}
                 onChange={(event) => setTripId(event.target.value)}
-                className="h-8 w-full text-[11.5px] sm:w-[11rem]"
+                className="h-8 w-full text-[12.5px] sm:w-[11rem]"
                 disabled={trips.length === 0}
               >
                 {trips.length === 0 ? (
@@ -326,21 +326,21 @@ export default function SafetyPage() {
                             {alert.alert_type}
                           </Badge>
                           <SeverityBadge severity={alert.severity_level} />
-                          <span className="num ml-auto text-[10.5px] text-ink-mute">
+                          <span className="num ml-auto text-[11.5px] text-ink-mute">
                             {shortDate(alert.detected_at)}
                           </span>
                         </div>
-                        <p className={cn("mt-1.5 text-[12.5px] font-semibold leading-snug", critical ? "text-danger" : "text-ink")}>
+                        <p className={cn("mt-1.5 text-[13.5px] font-semibold leading-snug", critical ? "text-danger" : "text-ink")}>
                           {alert.title}
                         </p>
-                        <p className={cn("mt-0.5 text-[11.5px] leading-relaxed", critical ? "text-danger/90" : "text-ink-soft")}>
+                        <p className={cn("mt-0.5 text-[12.5px] leading-relaxed", critical ? "text-danger/90" : "text-ink-soft")}>
                           {alert.precaution_summary}
                         </p>
                         <a
                           href={alert.source_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] text-brand-deep underline decoration-brand-deep/30 underline-offset-2"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] text-brand-deep underline decoration-brand-deep/30 underline-offset-2"
                         >
                           Official source
                           <ExternalLink className="size-2.5" aria-hidden />
@@ -368,7 +368,7 @@ export default function SafetyPage() {
               />
             </div>
             {!profile && (
-              <p className="mt-2 text-[11.5px] text-ink-mute">
+              <p className="mt-2 text-[12.5px] text-ink-mute">
                 <Link href="/login" className="font-medium text-brand-deep hover:underline">
                   Sign in
                 </Link>{" "}

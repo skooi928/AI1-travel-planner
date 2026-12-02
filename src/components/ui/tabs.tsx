@@ -39,7 +39,7 @@ export function Tabs({
             onClick={() => onChange(item.id)}
             className={cn(
               "relative shrink-0 whitespace-nowrap rounded-t-[8px] font-medium transition-colors duration-150",
-              size === "md" ? "px-3.5 py-2.5 text-[13px]" : "px-3 py-2 text-[12.5px]",
+              size === "md" ? "px-3.5 py-2.5 text-[14px]" : "px-3 py-2 text-[13.5px]",
               active ? "text-ink" : "text-ink-mute hover:text-ink-soft",
             )}
           >
@@ -47,7 +47,7 @@ export function Tabs({
             {item.count !== undefined && (
               <span
                 className={cn(
-                  "num ml-1.5 rounded-[3px] px-1.5 py-0.5 text-[10.5px] font-semibold",
+                  "num ml-1.5 rounded-[3px] px-1.5 py-0.5 text-[11.5px] font-semibold",
                   active ? "bg-brand-wash text-brand-ink" : "bg-surface-sunk text-ink-mute",
                 )}
               >
@@ -90,7 +90,7 @@ export function PillGroup<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-[4px] border px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-150",
+              "rounded-[4px] border px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-150",
               active
                 ? "border-brand-deep bg-brand-deep text-white"
                 : "border-line-strong bg-surface text-ink-soft hover:border-ink-mute/50 hover:text-ink",

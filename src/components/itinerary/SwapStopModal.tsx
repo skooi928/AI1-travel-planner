@@ -61,7 +61,7 @@ export function SwapStopModal({
             onChange={(event) => setTerm(event.target.value)}
             placeholder="Search candidates by name or vibe"
             aria-label="Search replacement candidates"
-            className="h-10 w-full rounded-[10px] border border-line-strong bg-surface pl-9 pr-3 text-[13px] text-ink placeholder:text-ink-mute focus:border-brand"
+            className="h-10 w-full rounded-[10px] border border-line-strong bg-surface pl-9 pr-3 text-[14px] text-ink placeholder:text-ink-mute focus:border-brand"
           />
         </div>
 
@@ -91,10 +91,10 @@ export function SwapStopModal({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <p className="truncate text-[13px] font-medium text-ink">{poi.name}</p>
+                      <p className="truncate text-[14px] font-medium text-ink">{poi.name}</p>
                       {poi.is_hidden_gem && <HiddenGemBadge />}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-mute">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-mute">
                       <CategoryTag category={poi.category} />
                       <span className="flex items-center gap-1">
                         <Star className="size-3 fill-gem text-gem" aria-hidden />
@@ -121,7 +121,7 @@ export function SwapStopModal({
           </ul>
         )}
 
-        <p className="num border-t border-line pt-2.5 text-[11px] text-ink-mute">
+        <p className="num border-t border-line pt-2.5 text-[12px] text-ink-mute">
           POST /api/destinations/discover → PUT /api/itinerary/{"{id}"}/swap
         </p>
       </div>

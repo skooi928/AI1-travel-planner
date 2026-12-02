@@ -43,7 +43,7 @@ export function MalaysiaMap({ selected, onSelect, className }: MalaysiaMapProps)
                 y={sea.y}
                 fill="#c9b5e0"
                 fillOpacity="0.5"
-                fontSize="7.5"
+                fontSize="8"
                 fontWeight="600"
                 letterSpacing="1.6"
                 style={{ textTransform: "uppercase" }}
@@ -115,7 +115,7 @@ export function MalaysiaMap({ selected, onSelect, className }: MalaysiaMapProps)
         {/* Hovered state name */}
         {hoveredState && toDestination(hoveredState.id) !== selected ? (
           <span
-            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[calc(100%+6px)] whitespace-nowrap rounded-[3px] border border-mint/30 bg-[#000a3c]/95 px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-mint"
+            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[calc(100%+6px)] whitespace-nowrap rounded-[3px] border border-mint/30 bg-[#000a3c]/95 px-1.5 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] text-mint"
             style={{
               left: `${(hoveredState.label.x / MALAYSIA_VIEW.width) * 100}%`,
               top: `${(hoveredState.label.y / MALAYSIA_VIEW.height) * 100}%`,
@@ -125,11 +125,11 @@ export function MalaysiaMap({ selected, onSelect, className }: MalaysiaMapProps)
           </span>
         ) : null}
 
-        <p className="pointer-events-none absolute bottom-0 left-0 hidden text-[9px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/60 sm:block">
+        <p className="pointer-events-none absolute bottom-0 left-0 hidden text-[10px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/60 sm:block">
           Borders: geoBoundaries · CC BY 4.0
         </p>
 
-        <p className="pointer-events-none absolute bottom-0 right-0 hidden text-[9.5px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/70 sm:block">
+        <p className="pointer-events-none absolute bottom-0 right-0 hidden text-[10.5px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/70 sm:block">
           Click or tab to any state to set the destination
         </p>
 
@@ -164,7 +164,7 @@ export function MalaysiaMap({ selected, onSelect, className }: MalaysiaMapProps)
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap text-[10px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors",
+                  "pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap text-[11px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors",
                   destination.side === "right"
                     ? "left-1/2 ml-[7px] flex-row"
                     : "right-1/2 mr-[7px] flex-row-reverse",
@@ -186,7 +186,7 @@ export function MalaysiaMap({ selected, onSelect, className }: MalaysiaMapProps)
         })}
       </div>
 
-      <p className="mt-2 text-[9.5px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/70 sm:hidden">
+      <p className="mt-2 text-[10.5px] uppercase leading-none tracking-[0.12em] text-[#c9b5e0]/70 sm:hidden">
         Tap a state to set its destination
       </p>
     </div>

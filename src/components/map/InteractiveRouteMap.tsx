@@ -114,17 +114,17 @@ export function InteractiveRouteMap({
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-white/10 px-2.5 py-1 text-[11.5px] font-medium text-accent-200 backdrop-blur-[1px]">
+            <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-white/10 px-2.5 py-1 text-[12.5px] font-medium text-accent-200 backdrop-blur-[1px]">
               <Navigation className="size-3" aria-hidden />
               {caption ?? `${stops.length} stop${stops.length === 1 ? "" : "s"}`}
             </span>
             {totalTransit > 0 && (
-              <span className="num rounded-[3px] bg-white/10 px-2.5 py-1 text-[11.5px] text-accent-200">
+              <span className="num rounded-[3px] bg-white/10 px-2.5 py-1 text-[12.5px] text-accent-200">
                 {duration(totalTransit)} in transit
               </span>
             )}
           </div>
-          <span className="rounded-[3px] border border-white/15 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.06em] text-accent-300">
+          <span className="rounded-[3px] border border-white/15 px-2.5 py-1 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent-300">
             {MAP_PROVIDER ? MAP_PROVIDER : "Schematic"}
           </span>
         </div>
@@ -134,8 +134,8 @@ export function InteractiveRouteMap({
             <span className="flex size-10 items-center justify-center rounded-[11px] border border-white/15 text-accent-300">
               <MapPin className="size-[18px]" aria-hidden />
             </span>
-            <p className="mt-3 text-[13px] font-medium text-neutral-50">No stops to route yet</p>
-            <p className="mt-1 max-w-[34ch] text-[12px] leading-relaxed text-accent-300">
+            <p className="mt-3 text-[14px] font-medium text-neutral-50">No stops to route yet</p>
+            <p className="mt-1 max-w-[34ch] text-[13px] leading-relaxed text-accent-300">
               Stops appear here as soon as an itinerary loads for this day.
             </p>
           </div>
@@ -191,7 +191,7 @@ export function InteractiveRouteMap({
                   aria-label={`Stop ${stop.sequence_order}: ${stop.name}`}
                   aria-pressed={isActive}
                   className={cn(
-                    "display absolute flex size-[27px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[5px] text-[14px] leading-none transition-[transform,background-color,color] duration-150 hover:scale-110",
+                    "display absolute flex size-[27px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[5px] text-[15px] leading-none transition-[transform,background-color,color] duration-150 hover:scale-110",
                     isActive
                       ? "z-10 bg-gem text-gem-ink ring-2 ring-white/80"
                       : stop.is_hidden_gem
@@ -209,7 +209,7 @@ export function InteractiveRouteMap({
               <div className="absolute inset-x-3 bottom-3 z-20 rounded-[8px] border border-mint/25 bg-[#00105b]/97 p-3 text-accent-200 sm:inset-x-auto sm:left-3 sm:max-w-[19rem]">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.06em] text-accent-300">
+                    <p className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.06em] text-accent-300">
                       Stop {selectedStop.sequence_order}
                       {selectedStop.is_hidden_gem && (
                         <span className="inline-flex items-center gap-0.5 text-gem">
@@ -217,8 +217,8 @@ export function InteractiveRouteMap({
                         </span>
                       )}
                     </p>
-                    <p className="mt-1 truncate text-[13px] font-semibold">{selectedStop.name}</p>
-                    <p className="num mt-0.5 text-[11px] text-accent-300">
+                    <p className="mt-1 truncate text-[14px] font-semibold">{selectedStop.name}</p>
+                    <p className="num mt-0.5 text-[12px] text-accent-300">
                       {selectedStop.latitude.toFixed(4)}, {selectedStop.longitude.toFixed(4)}
                       {selectedLeg ? ` · ${duration(selectedLeg.transit_duration_mins)} from previous` : ""}
                     </p>
@@ -237,7 +237,7 @@ export function InteractiveRouteMap({
           </>
         )}
 
-        <div className="absolute bottom-3 right-3 hidden items-center gap-3 rounded-[4px] bg-[#00105b]/95 px-3 py-1.5 text-[10.5px] text-secondary-300 sm:flex">
+        <div className="absolute bottom-3 right-3 hidden items-center gap-3 rounded-[4px] bg-[#00105b]/95 px-3 py-1.5 text-[11.5px] text-secondary-300 sm:flex">
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="size-2 rounded-full bg-surface ring-1 ring-white/40" />
             Stop
@@ -250,7 +250,7 @@ export function InteractiveRouteMap({
       </div>
 
       {!MAP_PROVIDER && (
-        <p className="border-t border-white/10 px-4 py-2 text-[11px] leading-relaxed text-accent-300/80">
+        <p className="border-t border-white/10 px-4 py-2 text-[12px] leading-relaxed text-accent-300/80">
           Coordinate schematic. Mount Leaflet, Mapbox or Google Maps behind the{" "}
           <span className="num">NEXT_PUBLIC_MAP_PROVIDER</span> flag — stops, legs and click
           handlers are already wired.

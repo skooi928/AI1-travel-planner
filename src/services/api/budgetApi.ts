@@ -27,9 +27,16 @@ export const budgetApi = {
     });
   },
 
-  /** GET /api/budget/deals?trip_id=…&destination=…&budget_cap=… */
+  /**
+   * GET /api/budget/deals?trip_id=…&destination=…&budget_cap=…
+   *
+   * Stays and transport offers are sourced through Travelpayouts; the FastAPI
+   * layer holds the partner token and returns booking links, so the browser
+   * never sees it. `trip_id` and `budget_cap` are optional so the same feed can
+   * back a destination-only browse on Discover.
+   */
   getDeals(
-    params: { trip_id: string; destination: string; budget_cap: number },
+    params: { destination: string; trip_id?: string; budget_cap?: number },
     signal?: AbortSignal,
   ): Promise<{ items: Deal[] }> {
     return api.get<{ items: Deal[] }>("/api/budget/deals", {

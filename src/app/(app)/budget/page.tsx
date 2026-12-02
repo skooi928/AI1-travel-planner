@@ -187,7 +187,7 @@ function BudgetTools() {
         description="Hard ceilings in ringgit, category caps, and an itemised ledger. The solver refuses plans that break these numbers."
         actions={
           trips.length > 0 ? (
-            <label className="flex items-center gap-2 text-[12px] text-ink-mute">
+            <label className="flex items-center gap-2 text-[13px] text-ink-mute">
               Trip
               <Select
                 aria-label="Select trip"
@@ -270,7 +270,7 @@ function BudgetTools() {
               },
             ].map((stat) => (
               <div key={stat.label} className="px-4 py-3.5">
-                <p className="text-[11.5px] text-ink-mute">{stat.label}</p>
+                <p className="text-[12.5px] text-ink-mute">{stat.label}</p>
                 {stat.value === null ? (
                   summary.loading ? (
                     <Skeleton className="mt-1.5 h-6 w-24" />
@@ -323,7 +323,7 @@ function BudgetTools() {
                         <XAxis
                           type="number"
                           tickFormatter={(value: number) => `${value}`}
-                          tick={{ fontSize: 10.5, fill: "#625e7a" }}
+                          tick={{ fontSize: 11.5, fill: "#625e7a" }}
                           axisLine={false}
                           tickLine={false}
                         />
@@ -331,7 +331,7 @@ function BudgetTools() {
                           type="category"
                           dataKey="category"
                           width={96}
-                          tick={{ fontSize: 11, fill: "#35325a" }}
+                          tick={{ fontSize: 12, fill: "#35325a" }}
                           axisLine={false}
                           tickLine={false}
                         />
@@ -340,7 +340,7 @@ function BudgetTools() {
                           contentStyle={{
                             borderRadius: 10,
                             border: "1px solid #ded8c9",
-                            fontSize: 12,
+                            fontSize: 13,
                             boxShadow: "0 10px 24px -14px rgba(0,16,91,0.25)",
                           }}
                           formatter={(value, name) => [
@@ -372,7 +372,7 @@ function BudgetTools() {
                     return (
                       <li key={row.category} className="flex items-center gap-3">
                         <meta.Icon className="size-3.5 shrink-0 text-ink-mute" aria-hidden />
-                        <span className="w-[6.5rem] shrink-0 text-[11.5px] text-ink-soft">
+                        <span className="w-[6.5rem] shrink-0 text-[12.5px] text-ink-soft">
                           {row.category}
                         </span>
                         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-sunk">
@@ -381,7 +381,7 @@ function BudgetTools() {
                             style={{ width: `${Math.max(pct, 1)}%` }}
                           />
                         </span>
-                        <span className="num w-[7.5rem] shrink-0 text-right text-[11px] text-ink-mute">
+                        <span className="num w-[7.5rem] shrink-0 text-right text-[12px] text-ink-mute">
                           {money(row.spent)} / {money(row.cap)}
                         </span>
                       </li>
@@ -400,7 +400,7 @@ function BudgetTools() {
                 {constraintError && <ErrorNotice error={constraintError} compact />}
                 <Field label="Total trip budget" htmlFor="total-budget" hint="MYR">
                   <div className="relative">
-                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12px] text-ink-mute">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-ink-mute">
                       RM
                     </span>
                     <Input
@@ -445,7 +445,7 @@ function BudgetTools() {
 
                 <div
                   className={cn(
-                    "num flex items-center justify-between rounded-[8px] border px-3 py-2 text-[11.5px]",
+                    "num flex items-center justify-between rounded-[8px] border px-3 py-2 text-[12.5px]",
                     capsOverTotal
                       ? "border-danger/25 bg-danger-wash text-danger"
                       : "border-line bg-paper text-ink-mute",
@@ -461,7 +461,7 @@ function BudgetTools() {
                   Save constraints
                 </Button>
               </form>
-              <p className="num mt-2.5 text-[10.5px] leading-relaxed text-ink-mute">
+              <p className="num mt-2.5 text-[11.5px] leading-relaxed text-ink-mute">
                 POST /api/budget/constraints · trip {tripId.slice(0, 12)}
               </p>
             </section>
@@ -554,7 +554,7 @@ function BudgetTools() {
                   />
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[34rem] border-collapse text-[12.5px]">
+                    <table className="w-full min-w-[34rem] border-collapse text-[13.5px]">
                       <thead>
                         <tr className="border-b border-line text-left">
                           {["Date", "Description", "Category", "Amount"].map((heading) => (
@@ -616,21 +616,21 @@ function BudgetTools() {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Badge tone="brand">{deal.deal_type}</Badge>
-                            <span className="text-[11.5px] text-ink-mute">{deal.provider}</span>
+                            <span className="text-[12.5px] text-ink-mute">{deal.provider}</span>
                           </div>
-                          <h3 className="mt-1.5 text-[13px] font-semibold leading-snug text-ink">
+                          <h3 className="mt-1.5 text-[14px] font-semibold leading-snug text-ink">
                             {deal.title}
                           </h3>
                           {deal.description && (
-                            <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-ink-mute">
+                            <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed text-ink-mute">
                               {deal.description}
                             </p>
                           )}
                         </div>
                         <div className="shrink-0 text-right">
-                          <p className="num text-[14px] font-semibold text-ink">{money(deal.price)}</p>
+                          <p className="num text-[15px] font-semibold text-ink">{money(deal.price)}</p>
                           {deal.baseline_price && deal.baseline_price > deal.price && (
-                            <p className="num text-[11px] text-ink-mute line-through">
+                            <p className="num text-[12px] text-ink-mute line-through">
                               {money(deal.baseline_price)}
                             </p>
                           )}
@@ -640,19 +640,19 @@ function BudgetTools() {
                         {deal.savings ? (
                           <Badge tone="ok">Saves {money(deal.savings)}</Badge>
                         ) : (
-                          <span className="text-[11px] text-ink-mute">Within cap</span>
+                          <span className="text-[12px] text-ink-mute">Within cap</span>
                         )}
                         {deal.booking_url ? (
                           <a
                             href={deal.booking_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11.5px] font-medium text-brand-deep hover:underline"
+                            className="text-[12.5px] font-medium text-brand-deep hover:underline"
                           >
                             View deal
                           </a>
                         ) : (
-                          <span className="text-[11px] text-ink-mute">No booking link</span>
+                          <span className="text-[12px] text-ink-mute">No booking link</span>
                         )}
                       </div>
                     </article>

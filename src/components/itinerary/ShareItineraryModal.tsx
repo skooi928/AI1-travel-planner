@@ -69,7 +69,7 @@ export function ShareItineraryModal({
         <div className="flex items-center justify-between gap-3">
           <span
             className={cn(
-              "flex items-center gap-1.5 text-[11.5px]",
+              "flex items-center gap-1.5 text-[12.5px]",
               isConnected ? "text-ok" : "text-ink-mute",
             )}
           >
@@ -98,10 +98,10 @@ export function ShareItineraryModal({
                     : "border-line-strong bg-surface hover:border-ink-mute/40",
                 )}
               >
-                <span className={cn("block text-[12.5px] font-semibold", permission === option ? "text-brand-ink" : "text-ink")}>
+                <span className={cn("block text-[13.5px] font-semibold", permission === option ? "text-brand-ink" : "text-ink")}>
                   {option === "VIEW" ? "View only" : "Can edit"}
                 </span>
-                <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-mute">
+                <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-mute">
                   {option === "VIEW"
                     ? "Read the plan, map and costs"
                     : "Reorder, swap and reschedule stops"}
@@ -115,11 +115,11 @@ export function ShareItineraryModal({
 
         {link && (
           <div className="rounded-[10px] border border-line bg-paper p-3">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-ink-mute">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-mute">
               Invite link
             </p>
             <div className="mt-1.5 flex items-center gap-2">
-              <Input readOnly value={link.share_url} className="num bg-surface text-[12px]" />
+              <Input readOnly value={link.share_url} className="num bg-surface text-[13px]" />
               <Button
                 size="md"
                 variant="secondary"
@@ -131,7 +131,7 @@ export function ShareItineraryModal({
               </Button>
             </div>
             {link.expires_at && (
-              <p className="mt-1.5 text-[11px] text-ink-mute">
+              <p className="mt-1.5 text-[12px] text-ink-mute">
                 Expires {new Date(link.expires_at).toLocaleString("en-MY")}
               </p>
             )}
@@ -139,17 +139,17 @@ export function ShareItineraryModal({
         )}
 
         <div className="rounded-[10px] border border-line px-3 py-2.5">
-          <p className="flex items-center gap-1.5 text-[12px] font-medium text-ink">
+          <p className="flex items-center gap-1.5 text-[13px] font-medium text-ink">
             <Users className="size-3.5 text-ink-mute" aria-hidden />
             In this session
             {collaborators.length > 0 && (
-              <span className="num rounded-[3px] bg-surface-sunk px-1.5 text-[10.5px] text-ink-soft">
+              <span className="num rounded-[3px] bg-surface-sunk px-1.5 text-[11.5px] text-ink-soft">
                 {collaborators.length}
               </span>
             )}
           </p>
           {collaborators.length === 0 ? (
-            <p className="mt-1 text-[11.5px] leading-relaxed text-ink-mute">
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-mute">
               No one else is connected. Presence appears here once the WebSocket channel at{" "}
               <span className="num">/ws/itineraries/{itineraryId}</span> is live.
             </p>
@@ -158,7 +158,7 @@ export function ShareItineraryModal({
               {collaborators.map((collaborator) => (
                 <li
                   key={collaborator.connection_id}
-                  className="flex items-center gap-1.5 rounded-full border border-line py-0.5 pl-0.5 pr-2 text-[11.5px] text-ink-soft"
+                  className="flex items-center gap-1.5 rounded-full border border-line py-0.5 pl-0.5 pr-2 text-[12.5px] text-ink-soft"
                 >
                   <span
                     aria-hidden

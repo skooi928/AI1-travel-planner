@@ -28,7 +28,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-[3px] text-[10.5px] font-semibold leading-none uppercase tracking-[0.04em]",
+        "inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-[3px] text-[11.5px] font-semibold leading-none uppercase tracking-[0.04em]",
         tones[tone],
         className,
       )}
@@ -69,7 +69,7 @@ export function CategoryTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[4px] px-1.5 py-[3px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.05em]",
+        "inline-flex items-center rounded-[4px] px-1.5 py-[3px] text-[11.5px] font-semibold uppercase leading-none tracking-[0.05em]",
         categoryTone[category],
         className,
       )}

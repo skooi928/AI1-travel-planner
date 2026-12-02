@@ -78,7 +78,7 @@ export function ItineraryTimeline({
                   <span aria-hidden className="flex justify-center py-1">
                     <span className="mt-1.5 size-1.5 rounded-full bg-line-strong" />
                   </span>
-                  <p className="flex items-center gap-1.5 py-1.5 text-[11.5px] text-ink-mute">
+                  <p className="flex items-center gap-1.5 py-1.5 text-[12.5px] text-ink-mute">
                     <Utensils className="hidden" aria-hidden />
                     <span className="num rounded-[3px] border border-line bg-surface px-2 py-0.5">
                       {duration(item.transit_duration_mins)} transit
@@ -92,7 +92,7 @@ export function ItineraryTimeline({
                 <div className="relative flex justify-center">
                   <span
                     className={cn(
-                      "display relative z-10 mt-3 flex size-[31px] items-center justify-center rounded-[6px] border bg-surface text-[15px] leading-none transition-colors",
+                      "display relative z-10 mt-3 flex size-[31px] items-center justify-center rounded-[6px] border bg-surface text-[16px] leading-none transition-colors",
                       selectedItemId === item.item_id
                         ? "border-gem bg-gem text-gem-ink"
                         : "border-line-strong text-brand-ink",
@@ -142,33 +142,33 @@ export function ItineraryTimeline({
                       onClick={() => onSelect?.(item)}
                       className="min-w-0 flex-1 text-left"
                     >
-                      <p className="num text-[11.5px] font-semibold tracking-[0.01em] text-brand-deep">
+                      <p className="num text-[12.5px] font-semibold tracking-[0.01em] text-brand-deep">
                         {clock(item.scheduled_start_time)} – {clock(item.scheduled_end_time)}
                       </p>
-                      <h3 className="mt-1 text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                      <h3 className="mt-1 text-[15.5px] font-semibold leading-snug tracking-[-0.01em] text-ink">
                         {item.poi.name}
                       </h3>
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         <CategoryTag category={item.poi.category} />
                         {item.poi.is_hidden_gem && <HiddenGemBadge />}
-                        <span className="num text-[11px] text-ink-mute">
+                        <span className="num text-[12px] text-ink-mute">
                           {item.poi.avg_duration_mins} min visit
                         </span>
                       </div>
                     </button>
 
                     <div className="shrink-0 text-right">
-                      <p className="num text-[13px] font-semibold text-ink">
+                      <p className="num text-[14px] font-semibold text-ink">
                         {money(item.projected_cost)}
                       </p>
-                      <p className="mt-0.5 text-[10.5px] uppercase tracking-[0.05em] text-ink-mute">
+                      <p className="mt-0.5 text-[11.5px] uppercase tracking-[0.05em] text-ink-mute">
                         projected
                       </p>
                     </div>
                   </div>
 
                   {item.weather_warning && (
-                    <p className="mt-2.5 flex items-start gap-1.5 rounded-[8px] border border-warn/25 bg-warn-wash px-2.5 py-1.5 text-[11.5px] leading-snug text-warn">
+                    <p className="mt-2.5 flex items-start gap-1.5 rounded-[8px] border border-warn/25 bg-warn-wash px-2.5 py-1.5 text-[12.5px] leading-snug text-warn">
                       <TriangleAlert className="mt-[1px] size-3.5 shrink-0 text-warn" aria-hidden />
                       {item.weather_warning}
                     </p>

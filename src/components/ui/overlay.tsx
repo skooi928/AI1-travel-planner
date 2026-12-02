@@ -96,11 +96,11 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId.current} className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+            <h2 id={titleId.current} className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
               {title}
             </h2>
             {description && (
-              <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-mute">{description}</p>
+              <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink-mute">{description}</p>
             )}
           </div>
           <IconButton label="Close" onClick={onClose} className="-mr-1 -mt-0.5">

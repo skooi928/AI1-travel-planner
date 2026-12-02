@@ -21,11 +21,11 @@ export function PageHeader({
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 max-w-[65ch] text-[13.5px] leading-relaxed text-ink-soft">
+          <p className="mt-1.5 max-w-[65ch] text-[14.5px] leading-relaxed text-ink-soft">
             {description}
           </p>
         )}
-        {meta && <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-ink-mute">{meta}</div>}
+        {meta && <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-ink-mute">{meta}</div>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -51,12 +51,12 @@ export function SectionHeading({
         <Tag
           className={cn(
             "font-semibold tracking-[-0.015em] text-ink",
-            Tag === "h2" ? "text-[15px]" : "text-[13.5px]",
+            Tag === "h2" ? "text-[16px]" : "text-[14.5px]",
           )}
         >
           {title}
         </Tag>
-        {description && <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-mute">{description}</p>}
+        {description && <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink-mute">{description}</p>}
       </div>
       {actions}
     </div>
